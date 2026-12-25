@@ -1,4 +1,7 @@
 # TaskMate
+
+[![Tests](https://github.com/Theo-Lake/TaskMate/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Theo-Lake/TaskMate/actions/workflows/tests.yml)
+
 **University Task & Events Platform**
 Lancaster University — Software Engineering Project 2026
 
@@ -98,6 +101,26 @@ FRONTEND_URL=
 PLATFORM_USER_ID=
 PORT=4000
 ```
+
+---
+
+## Tests
+
+The backend is tested with Jest and Supertest against a real PostgreSQL database. The tests cover authentication, permissions, escrow payments, applications, messaging, events and reviews, and run on every push through GitHub Actions. Emails are mocked.
+
+To run them locally with Docker:
+
+```bash
+docker run -d --name taskmate-test-db -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=taskmate_test postgres:17
+cd backend
+npm ci
+export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/taskmate_test
+npx prisma generate
+npx prisma migrate deploy
+npm run test:coverage
+```
+
+The tests clear the database, so they refuse to run unless its name ends in `_test`.
 
 ---
 
