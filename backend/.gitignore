@@ -25,3 +25,7 @@ build/
 
 # Generated prisma
 /src/generated/prisma
+
+
+# Test coverage
+coverage/
